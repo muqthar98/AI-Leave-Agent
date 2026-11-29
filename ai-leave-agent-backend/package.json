@@ -1,0 +1,17 @@
+{
+  "name": "ai-leave-agent-backend",
+  "version": "1.0.0",
+  "description": "An AI agent that answers employee leave questions and applies leave on their behalf, with tool-calling and a hard confirmation gate.",
+  "type": "module",
+  "main": "agent.js",
+  "scripts": {
+    "start": "node agent.js",
+    "server": "node server/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.0",
+    "cors": "^2.8.5",
+    "express": "^4.21.1",
+    "openai": "^7.65.0"
+  }
+}

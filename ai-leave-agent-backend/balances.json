@@ -1,0 +1,17 @@
+{
+  "E100": {
+    "annual": 12,
+    "sick": 6,
+    "casual": 1
+  },
+  "E101": {
+    "annual": 9,
+    "sick": 5,
+    "casual": 3
+  },
+  "E102": {
+    "annual": 15,
+    "sick": 7,
+    "casual": 5
+  }
+}

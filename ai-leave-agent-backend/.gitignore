@@ -1,0 +1,21 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and authentication tokens
+credentials.json
+token.json
+
+# macOS system files
+.DS_Store
+
+# IDE and editor files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# node_modules
+node_modules/

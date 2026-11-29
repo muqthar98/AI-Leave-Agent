@@ -1,0 +1,12 @@
+[
+  {
+    "employeeId": "E100",
+    "leaveType": "casual",
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-02",
+    "workingDaysCharged": 3,
+    "reason": "stomach pain",
+    "appliedAt": "2026-11-29T07:48:03.074Z",
+    "remainingBalance": 1
+  }
+]

@@ -1,0 +1,354 @@
+:root {
+  --paper: #f5f1e7;
+  --paper-raised: #fffdf8;
+  --ink: #232b26;
+  --ink-soft: #5b6158;
+  --rule: #d9d2bd;
+  --gold: #94651f;
+  --gold-soft: #f1e4cc;
+  --sage: #45604a;
+  --sage-soft: #e3ebe2;
+  --brick: #8a3c2e;
+  --brick-soft: #f2e0db;
+
+  --serif: "Fraunces", Georgia, serif;
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+.app {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  height: 100vh;
+}
+
+/* ---------- Sidebar ---------- */
+
+.sidebar {
+  border-right: 1px solid var(--rule);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  overflow-y: auto;
+}
+
+.sidebar h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: 1.6rem;
+  margin: 0 0 4px 0;
+}
+
+.sidebar .tagline {
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.employee-picker label {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.employee-picker select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 0.92rem;
+}
+
+.ledger {
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+.ledger-title {
+  font-size: 0.78rem;
+  color: var(--ink-soft);
+  margin: 0 0 10px 0;
+}
+
+.ledger-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--rule);
+}
+
+.ledger-row:last-child {
+  border-bottom: none;
+}
+
+.ledger-row .label {
+  font-size: 0.92rem;
+}
+
+.ledger-row .value {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar .note {
+  margin-top: auto;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+  border-top: 1px solid var(--rule);
+  padding-top: 16px;
+}
+
+/* ---------- Chat column ---------- */
+
+.chat-col {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.transcript {
+  flex: 1;
+  overflow-y: auto;
+  padding: 32px 10% 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.msg {
+  max-width: 70%;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.msg.user {
+  align-self: flex-end;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  padding: 10px 14px;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  border-left: 2px solid var(--gold);
+  padding: 2px 0 2px 14px;
+}
+
+.msg.empty-state {
+  align-self: center;
+  max-width: 480px;
+  text-align: center;
+  color: var(--ink-soft);
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin-top: 15%;
+}
+
+.msg.error {
+  align-self: flex-start;
+  border-left: 2px solid var(--brick);
+  padding: 2px 0 2px 14px;
+  color: var(--brick);
+}
+
+/* ---------- Leave confirmation slip ---------- */
+
+.slip {
+  align-self: stretch;
+  max-width: 100%;
+  background: var(--paper-raised);
+  border: 1px solid var(--rule);
+  border-left: 3px dashed var(--gold);
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.slip-title {
+  font-family: var(--serif);
+  font-size: 1.1rem;
+  margin: 0;
+}
+
+.slip-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  row-gap: 6px;
+  column-gap: 18px;
+  font-size: 0.92rem;
+}
+
+.slip-grid dt {
+  color: var(--ink-soft);
+}
+
+.slip-grid dd {
+  margin: 0;
+}
+
+.slip-days {
+  font-family: var(--mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-balance {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.slip-balance .arrow {
+  color: var(--ink-soft);
+  margin: 0 6px;
+}
+
+.slip-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.slip-actions button {
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  padding: 9px 16px;
+  border: 1px solid var(--rule);
+  cursor: pointer;
+  background: var(--paper-raised);
+}
+
+.slip-actions .confirm {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: var(--paper-raised);
+}
+
+.slip-actions .decline {
+  color: var(--brick);
+}
+
+.slip-actions button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.slip-outcome {
+  font-size: 0.88rem;
+  padding-top: 8px;
+  border-top: 1px dashed var(--rule);
+}
+
+.slip-outcome.applied {
+  color: var(--sage);
+}
+
+.slip-outcome.declined {
+  color: var(--ink-soft);
+}
+
+.slip-outcome.failed {
+  color: var(--brick);
+}
+
+/* ---------- Composer ---------- */
+
+.composer {
+  border-top: 1px solid var(--rule);
+  padding: 16px 10%;
+  display: flex;
+  gap: 10px;
+}
+
+.composer input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  background: var(--paper-raised);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+.composer input:focus,
+.employee-picker select:focus,
+.slip-actions button:focus-visible,
+.composer button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.composer button {
+  padding: 12px 20px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--paper-raised);
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.composer button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.typing {
+  align-self: flex-start;
+  color: var(--ink-soft);
+  font-size: 0.88rem;
+  font-style: italic;
+}
+
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+  }
+  .sidebar {
+    border-right: none;
+    border-bottom: 1px solid var(--rule);
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .sidebar .note {
+    display: none;
+  }
+  .transcript,
+  .composer {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+  .msg {
+    max-width: 90%;
+  }
+}

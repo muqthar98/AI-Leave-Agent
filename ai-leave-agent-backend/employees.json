@@ -1,0 +1,5 @@
+{
+  "E100": { "name": "Asha Rao", "manager": "E200", "location": "IN", "joinDate": "2022-03-14" },
+  "E101": { "name": "Daniel Kim", "manager": "E200", "location": "US", "joinDate": "2023-07-01" },
+  "E102": { "name": "Priya Nair", "manager": "E201", "location": "IN", "joinDate": "2021-11-20" }
+}
